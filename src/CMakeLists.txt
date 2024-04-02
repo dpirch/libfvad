@@ -1,4 +1,3 @@
-cmake_minimum_required(VERSION 3.5)
 set(SOURCES common.h
             fvad.c
             signal_processing/division_operations.c
@@ -20,12 +19,9 @@ set(SOURCES common.h
             vad/vad_sp.h
             vad/vad_sp.c)
 
-add_library(fvad STATIC ${SOURCES})
 
-target_include_directories(fvad
-    PUBLIC
-        ../include
-)
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -ffast-math -Wall -pedantic -Wextra -Werror -fvisibility=hidden -fstack-protector-all -D_FORTIFY_SOURCE=2")
+add_library(${PROJECT_NAME} STATIC ${SOURCES})
+target_include_directories(${PROJECT_NAME} PUBLIC ../include)
 
-set_property(TARGET fvad PROPERTY POSITION_INDEPENDENT_CODE 1)
-install(TARGETS fvad DESTINATION lib)
+set_property(TARGET ${PROJECT_NAME} PROPERTY POSITION_INDEPENDENT_CODE 1)
